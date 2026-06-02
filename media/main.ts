@@ -301,7 +301,17 @@ class WebviewContext {
     this.setupResizeObserver();
     this.setupMessageHandler();
     this.setupCleanup();
+    this.setupFocusHandler();
     this.signalReady();
+  }
+
+  private setupFocusHandler(): void {
+    window.addEventListener('focus', () => {
+      const activeId = this.state.getActiveId();
+      if (activeId) {
+        this.state.get(activeId)?.terminal.focus();
+      }
+    });
   }
 
   private setupResizeObserver(): void {
